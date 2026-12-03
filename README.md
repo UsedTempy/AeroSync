@@ -122,6 +122,10 @@ This builds both files into `dist/` and copies the plugin into Studio's plugins 
 
 The name, the colour, the icons and the Rojo version all live in one file, `brand.json`. Change it and build again. [MAINTAINING.md](MAINTAINING.md) explains each field, how to move to a newer Rojo, and how to make a release.
 
-## Credits
+## Licence and credits
 
-The Studio plugin is built from [Rojo](https://github.com/rojo-rbx/rojo), which is licensed under the Mozilla Public License 2.0. See [NOTICE.md](NOTICE.md). AeroSync is not affiliated with the Rojo project or with Roblox.
+AeroSync is released under the [MIT licence](LICENSE), except the `plugin/` folder.
+
+The Studio plugin is built from [Rojo](https://github.com/rojo-rbx/rojo), which is licensed under the Mozilla Public License 2.0. The files in `plugin/` are changes to Rojo's plugin and carry that same licence. See [plugin/LICENSE](plugin/LICENSE) and [NOTICE.md](NOTICE.md).
+
+AeroSync is not affiliated with the Rojo project or with Roblox.

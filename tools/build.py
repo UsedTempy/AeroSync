@@ -51,6 +51,8 @@ def build_extension(brand, out):
     for name in EXTENSION_FILES:
         shutil.copyfile(ROOT / "extension" / name, stage / name)
     shutil.copyfile(ROOT / brand["icons"]["vscode"], stage / "icon.png")
+    if (ROOT / "LICENSE").is_file():
+        shutil.copyfile(ROOT / "LICENSE", stage / "LICENSE.txt")
     c.write_lf(stage / "brand.json", json.dumps(brand, indent="\t") + "\n")
 
     # package.json and the README are written for "AeroSync" / "aerosync".
@@ -111,6 +113,7 @@ def build_extension(brand, out):
         '<Default Extension=".js" ContentType="application/javascript" />'
         '<Default Extension=".md" ContentType="text/markdown" />'
         '<Default Extension=".png" ContentType="image/png" />'
+        '<Default Extension=".txt" ContentType="text/plain" />'
         '<Default Extension=".vsixmanifest" ContentType="text/xml" />'
         "</Types>\n"
     )

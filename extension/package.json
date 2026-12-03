@@ -4,6 +4,7 @@
 	"description": "Run several Rojo sync sessions at once. Each project gets its own port and shows up in the AeroSync panel in Roblox Studio.",
 	"version": "0.0.0",
 	"publisher": "bigchefs",
+	"license": "MIT",
 	"engines": {
 		"vscode": "^1.75.0"
 	},

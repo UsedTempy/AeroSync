@@ -12,6 +12,7 @@ How this repository is put together, how to rename or restyle it, how to move to
 | `plugin/files/` | Whole files added to Rojo's Studio plugin. Mirrors Rojo's own `plugin/` folder. |
 | `plugin/edits.txt` | Small changes to Rojo's own plugin files, as find and replace blocks. |
 | `plugin/upstream.json` | Which Rojo version the plugin changes were made for, and a fingerprint of each Rojo file that is replaced whole. |
+| `LICENSE`, `plugin/LICENSE`, `NOTICE.md` | MIT for this project's own code, MPL-2.0 for the changes to Rojo's plugin, and the credit to Rojo. |
 | `tools/build.py` | Builds everything. |
 | `tools/make_edits.py` | Records plugin changes back into `plugin/`. |
 | `test/` | Tests for the helper and the extension. |
