@@ -1,0 +1,6 @@
+{
+	"rojoVersion": "7.7.1",
+	"replaced": {
+		"plugin/src/App/StatusPages/NotConnected.lua": "adf1c7daf24c25843fc027134e7ae4f58ccfc9518db30451222b8862e553d97b"
+	}
+}

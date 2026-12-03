@@ -1,0 +1,35 @@
+#!/usr/bin/env node
+// Stand-in for the real `rojo` in tests. Understands: rojo serve <file> --port N --color never
+const http = require('http');
+const fs = require('fs');
+
+const args = process.argv.slice(2);
+if (args[0] !== 'serve') {
+	console.error('unexpected arguments: ' + args.join(' '));
+	process.exit(2);
+}
+const file = args[1];
+const port = Number(args[args.indexOf('--port') + 1]);
+const raw = fs
+	.readFileSync(file, 'utf8')
+	.replace(/^\s*\/\/.*$/gm, '')
+	.replace(/,(\s*[}\]])/g, '$1');
+const project = JSON.parse(raw);
+if (project.fail) {
+	console.error('[ERROR] bad project file');
+	process.exit(1);
+}
+if (process.env.FAKE_ROJO_LOG) {
+	fs.appendFileSync(process.env.FAKE_ROJO_LOG, JSON.stringify({ cwd: process.cwd(), args }) + '\n');
+}
+http
+	.createServer((req, res) => {
+		if (req.url === '/api/rojo') {
+			res.writeHead(200, { 'Content-Type': 'application/json' });
+			res.end(JSON.stringify({ projectName: project.name, protocolVersion: 5 }));
+		} else {
+			res.writeHead(404);
+			res.end();
+		}
+	})
+	.listen(port, '127.0.0.1', () => console.log('Rojo server listening on port ' + port));

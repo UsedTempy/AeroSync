@@ -1,0 +1,69 @@
+{
+	"name": "aerosync",
+	"displayName": "AeroSync",
+	"description": "Run several Rojo sync sessions at once. Each project gets its own port and shows up in the AeroSync panel in Roblox Studio.",
+	"version": "0.0.0",
+	"publisher": "bigchefs",
+	"engines": {
+		"vscode": "^1.75.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"main": "./extension.js",
+	"activationEvents": [
+		"workspaceContains:*.project.json",
+		"workspaceContains:*.project.jsonc"
+	],
+	"capabilities": {
+		"untrustedWorkspaces": {
+			"supported": false,
+			"description": "AeroSync starts Rojo on the files in this folder, so it only runs in folders you trust."
+		},
+		"virtualWorkspaces": false
+	},
+	"contributes": {
+		"commands": [
+			{
+				"command": "aerosync.openMenu",
+				"title": "AeroSync: Open Menu"
+			},
+			{
+				"command": "aerosync.start",
+				"title": "AeroSync: Start Syncing This Project"
+			},
+			{
+				"command": "aerosync.stop",
+				"title": "AeroSync: Stop Syncing This Project"
+			},
+			{
+				"command": "aerosync.stopAll",
+				"title": "AeroSync: Stop Everything"
+			},
+			{
+				"command": "aerosync.showOutput",
+				"title": "AeroSync: Show Rojo Output"
+			}
+		],
+		"configuration": {
+			"title": "AeroSync",
+			"properties": {
+				"aerosync.projectFolders": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"default": [],
+					"scope": "machine",
+					"markdownDescription": "Folders that hold your Rojo projects, one project per subfolder (full paths). Every subfolder with a `default.project.json` shows up in the Studio panel, so you can launch it from there without opening it in VS Code first. Can only be set in your user settings, never by a project."
+				},
+				"aerosync.rojoPath": {
+					"type": "string",
+					"default": "",
+					"scope": "machine",
+					"markdownDescription": "Full path to the `rojo` program. Leave empty to use the one on your PATH (aftman or rokit). Can only be set in your user settings, never by a project. Takes effect the next time the helper starts."
+				}
+			}
+		}
+	}
+}

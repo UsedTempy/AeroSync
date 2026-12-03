@@ -1,0 +1,550 @@
+# Small changes to Rojo's own plugin files.
+#
+# Each block says: in this file, find these lines, and put these lines there instead.
+# tools/build.py applies them to a fresh copy of Rojo. If Rojo changes one of the FIND
+# blocks, the build stops and shows which one, and you update it here.
+#
+# Written by tools/make_edits.py. You can also edit it by hand.
+# Larger pieces live as whole files in plugin/files instead.
+
+@@@ FILE plugin/src/App/Components/Dropdown.lua
+@@@ FIND
+				TextXAlignment = Enum.TextXAlignment.Left,
+				TextSize = theme.TextSize.Body,
+@@@ REPLACE
+				TextXAlignment = Enum.TextXAlignment.Left,
+				TextTruncate = Enum.TextTruncate.AtEnd,
+				TextSize = theme.TextSize.Body,
+@@@ END
+
+@@@ FIND
+		return e("ImageButton", {
+			Size = UDim2.new(0, width + 50, 0, 28),
+			Position = self.props.position,
+@@@ REPLACE
+		return e("ImageButton", {
+			Size = self.props.size or UDim2.new(0, width + 50, 0, 28),
+			Position = self.props.position,
+@@@ END
+
+@@@ FIND
+					TextXAlignment = Enum.TextXAlignment.Left,
+					TextTransparency = self.props.transparency,
+@@@ REPLACE
+					TextXAlignment = Enum.TextXAlignment.Left,
+					TextTruncate = Enum.TextTruncate.AtEnd,
+					TextTransparency = self.props.transparency,
+@@@ END
+
+@@@ FILE plugin/src/App/Components/Header.lua
+@@@ FIND
+local Assets = require(Plugin.Assets)
+local Config = require(Plugin.Config)
+@@@ REPLACE
+local Assets = require(Plugin.Assets)
+local Brand = require(Plugin.Brand)
+local Config = require(Plugin.Config)
+@@@ END
+
+@@@ FIND
+			VersionText = e("TextLabel", {
+				Text = Version.display(Config.version),
+				FontFace = theme.Font.Thin,
+@@@ REPLACE
+			VersionText = e("TextLabel", {
+				Text = "Rojo " .. Version.display(Config.version),
+				FontFace = theme.Font.Thin,
+@@@ END
+
+@@@ FIND
+		}, {
+			Logo = e("ImageLabel", {
+				Image = Assets.Images.Logo,
+				ImageColor3 = theme.Header.LogoColor,
+				ImageTransparency = props.transparency,
+
+				Size = UDim2.new(0, 60, 0, 27),
+
+@@@ REPLACE
+		}, {
+			Logo = e("Frame", {
+				Size = UDim2.new(0, 0, 0, 27),
+				AutomaticSize = Enum.AutomaticSize.X,
+
+@@@ END
+
+@@@ FIND
+				BackgroundTransparency = 1,
+			}),
+@@@ REPLACE
+				BackgroundTransparency = 1,
+			}, {
+				Mark = e("ImageLabel", {
+					Image = Assets.Images.Logo,
+					ImageTransparency = props.transparency,
+
+					Size = UDim2.new(0, 26, 0, 26),
+
+					LayoutOrder = 1,
+					BackgroundTransparency = 1,
+				}),
+
+				Wordmark = e("TextLabel", {
+					Text = Brand.name,
+					FontFace = theme.Font.Bold,
+					TextSize = 22,
+					TextColor3 = theme.Header.LogoColor,
+					TextTransparency = props.transparency,
+
+					Size = UDim2.new(0, 0, 1, 0),
+					AutomaticSize = Enum.AutomaticSize.X,
+
+					LayoutOrder = 2,
+					BackgroundTransparency = 1,
+				}),
+
+				Layout = e("UIListLayout", {
+					VerticalAlignment = Enum.VerticalAlignment.Center,
+					FillDirection = Enum.FillDirection.Horizontal,
+					SortOrder = Enum.SortOrder.LayoutOrder,
+					Padding = UDim.new(0, 7),
+				}),
+			}),
+@@@ END
+
+@@@ FILE plugin/src/App/Components/Notifications/FullscreenNotification.lua
+@@@ FIND
+				Image = Assets.Images.Logo,
+				ImageColor3 = theme.Header.LogoColor,
+				BackgroundTransparency = 1,
+				Size = UDim2.fromOffset(60, 27),
+				LayoutOrder = 1,
+@@@ REPLACE
+				Image = Assets.Images.Logo,
+				BackgroundTransparency = 1,
+				Size = UDim2.fromOffset(40, 40),
+				LayoutOrder = 1,
+@@@ END
+
+@@@ FILE plugin/src/App/Theme.lua
+@@@ FIND
+local strict = require(script.Parent.Parent.strict)
+
+local BRAND_COLOR = Color3.fromHex("E13835")
+
+@@@ REPLACE
+local strict = require(script.Parent.Parent.strict)
+local Brand = require(script.Parent.Parent.Brand)
+
+local BRAND_COLOR = Color3.fromHex(Brand.accentColor)
+
+@@@ END
+
+@@@ FILE plugin/src/App/init.lua
+@@@ FIND
+local Assets = require(Plugin.Assets)
+local Version = require(Plugin.Version)
+local Config = require(Plugin.Config)
+local Settings = require(Plugin.Settings)
+@@@ REPLACE
+local Assets = require(Plugin.Assets)
+local Brand = require(Plugin.Brand)
+local Version = require(Plugin.Version)
+local Config = require(Plugin.Config)
+local Settings = require(Plugin.Settings)
+@@@ END
+
+@@@ FIND
+local ignorePlaceIds = require(Plugin.ignorePlaceIds)
+local timeUtil = require(Plugin.timeUtil)
+local Theme = require(script.Theme)
+
+local Page = require(script.Page)
+local Notifications = require(script.Components.Notifications)
+@@@ REPLACE
+local ignorePlaceIds = require(Plugin.ignorePlaceIds)
+local timeUtil = require(Plugin.timeUtil)
+local Theme = require(script.Theme)
+local HubMixin = require(script.HubMixin)
+
+local Page = require(script.Page)
+local Notifications = require(script.Components.Notifications)
+@@@ END
+
+@@@ FIND
+		notifications = {},
+		toolbarIcon = Assets.Images.PluginButton,
+	})
+
+	if RunService:IsEdit() then
+		self:checkForUpdates()
+@@@ REPLACE
+		notifications = {},
+		toolbarIcon = Assets.Images.PluginButton,
+	})
+	self:initHub()
+
+	if RunService:IsEdit() then
+		self:checkForUpdates()
+@@@ END
+
+@@@ FIND
+end
+
+function App:willUnmount()
+	self:endSession()
+
+	self.waypointConnection:Disconnect()
+@@@ REPLACE
+end
+
+function App:willUnmount()
+	self:destroyHub()
+	self:endSession()
+
+	self.waypointConnection:Disconnect()
+@@@ END
+
+@@@ FIND
+
+				local timeSinceSync = timeUtil.elapsedToText(os.time() - priorSyncInfo.timestamp)
+				self:sendSyncReminder(
+					`You synced project '{priorSyncInfo.projectName}' to this place {timeSinceSync}.\nDid you mean to run 'rojo serve' and then connect?`,
+					{ "Connect", "Forget", "Dismiss" }
+				)
+			end
+		end)
+@@@ REPLACE
+
+				local timeSinceSync = timeUtil.elapsedToText(os.time() - priorSyncInfo.timestamp)
+				self:sendSyncReminder(
+					`You synced project '{priorSyncInfo.projectName}' to this place {timeSinceSync}.\nDid you mean to start it in {Brand.name} and then connect?`,
+					{ "Forget", "Dismiss" }
+				)
+			end
+		end)
+@@@ END
+
+@@@ FIND
+			self.knownProjects[details] = true
+			self:setPriorSyncInfo(host, port, details)
+			self:setRunningConnectionInfo(baseUrl)
+
+			local address = ("%s:%s"):format(host, port)
+			self:setState({
+@@@ REPLACE
+			self.knownProjects[details] = true
+			self:setPriorSyncInfo(host, port, details)
+			self:setRunningConnectionInfo(baseUrl)
+			self:onHubConnected(details)
+
+			local address = ("%s:%s"):format(host, port)
+			self:setState({
+@@@ END
+
+@@@ FIND
+	self:setState({
+		appStatus = AppStatus.NotConnected,
+	})
+
+	if self.cleanupPrecommit ~= nil then
+		self.cleanupPrecommit()
+@@@ REPLACE
+	self:setState({
+		appStatus = AppStatus.NotConnected,
+	})
+	self:refreshProjects()
+
+	if self.cleanupPrecommit ~= nil then
+		self.cleanupPrecommit()
+@@@ END
+
+@@@ FIND
+end
+
+function App:render()
+	local pluginName = "Rojo " .. Version.display(Config.version)
+
+	local function createPageElement(appStatus, additionalProps)
+		additionalProps = additionalProps or {}
+@@@ REPLACE
+end
+
+function App:render()
+	local pluginName = Brand.name
+
+	local function createPageElement(appStatus, additionalProps)
+		additionalProps = additionalProps or {}
+@@@ END
+
+@@@ FIND
+					Tooltips = e(Tooltip.Container, nil),
+
+					NotConnectedPage = createPageElement(AppStatus.NotConnected, {
+						host = self.host,
+						onHostChange = self.setHost,
+						port = self.port,
+						onPortChange = self.setPort,
+
+						onConnect = function()
+							self:startSession()
+						end,
+
+						onNavigateSettings = function()
+@@@ REPLACE
+					Tooltips = e(Tooltip.Container, nil),
+
+					NotConnectedPage = createPageElement(AppStatus.NotConnected, {
+						hub = self:getHubPageProps(),
+
+						onConnect = function()
+							self:connectSelected()
+						end,
+
+						onNavigateSettings = function()
+@@@ END
+
+@@@ FIND
+								appStatus = AppStatus.NotConnected,
+								toolbarIcon = Assets.Images.PluginButton,
+							})
+						end,
+					}),
+				}),
+@@@ REPLACE
+								appStatus = AppStatus.NotConnected,
+								toolbarIcon = Assets.Images.PluginButton,
+							})
+							self:refreshProjects()
+						end,
+					}),
+				}),
+@@@ END
+
+@@@ FIND
+			}),
+
+			toggleAction = e(StudioPluginAction, {
+				name = "RojoConnection",
+				title = "Rojo: Connect/Disconnect",
+				description = "Toggles the server for a Rojo sync session",
+				icon = Assets.Images.PluginButton,
+				bindable = true,
+				onTriggered = function()
+					if self.serveSession == nil or self.serveSession:getStatus() == ServeSession.Status.NotStarted then
+						self:startSession()
+					elseif
+						self.serveSession ~= nil and self.serveSession:getStatus() == ServeSession.Status.Connected
+					then
+@@@ REPLACE
+			}),
+
+			toggleAction = e(StudioPluginAction, {
+				name = Brand.key .. "Connection",
+				title = Brand.name .. ": Connect/Disconnect",
+				description = "Connects to the picked project, or disconnects",
+				icon = Assets.Images.PluginButton,
+				bindable = true,
+				onTriggered = function()
+					if self.serveSession == nil or self.serveSession:getStatus() == ServeSession.Status.NotStarted then
+						self:connectSelected()
+					elseif
+						self.serveSession ~= nil and self.serveSession:getStatus() == ServeSession.Status.Connected
+					then
+@@@ END
+
+@@@ FIND
+			}),
+
+			connectAction = e(StudioPluginAction, {
+				name = "RojoConnect",
+				title = "Rojo: Connect",
+				description = "Connects the server for a Rojo sync session",
+				icon = Assets.Images.PluginButton,
+				bindable = true,
+				onTriggered = function()
+					if self.serveSession == nil or self.serveSession:getStatus() == ServeSession.Status.NotStarted then
+						self:startSession()
+					end
+				end,
+			}),
+
+			disconnectAction = e(StudioPluginAction, {
+				name = "RojoDisconnect",
+				title = "Rojo: Disconnect",
+				description = "Disconnects the server for a Rojo sync session",
+				icon = Assets.Images.PluginButton,
+				bindable = true,
+				onTriggered = function()
+@@@ REPLACE
+			}),
+
+			connectAction = e(StudioPluginAction, {
+				name = Brand.key .. "Connect",
+				title = Brand.name .. ": Connect",
+				description = "Connects to the picked project",
+				icon = Assets.Images.PluginButton,
+				bindable = true,
+				onTriggered = function()
+					if self.serveSession == nil or self.serveSession:getStatus() == ServeSession.Status.NotStarted then
+						self:connectSelected()
+					end
+				end,
+			}),
+
+			disconnectAction = e(StudioPluginAction, {
+				name = Brand.key .. "Disconnect",
+				title = Brand.name .. ": Disconnect",
+				description = "Disconnects the sync session",
+				icon = Assets.Images.PluginButton,
+				bindable = true,
+				onTriggered = function()
+@@@ END
+
+@@@ FIND
+				name = pluginName,
+			}, {
+				button = e(StudioToggleButton, {
+					name = "Rojo",
+					tooltip = "Show or hide the Rojo panel",
+					icon = self.state.toolbarIcon,
+					active = self.state.guiEnabled,
+					enabled = true,
+@@@ REPLACE
+				name = pluginName,
+			}, {
+				button = e(StudioToggleButton, {
+					name = Brand.name,
+					tooltip = "Show or hide the " .. Brand.name .. " panel",
+					icon = self.state.toolbarIcon,
+					active = self.state.guiEnabled,
+					enabled = true,
+@@@ END
+
+@@@ FIND
+								guiEnabled = not state.guiEnabled,
+							}
+						end)
+					end,
+				}),
+			}),
+		}),
+	})
+end
+
+@@@ REPLACE
+								guiEnabled = not state.guiEnabled,
+							}
+						end)
+						self:refreshProjects()
+					end,
+				}),
+			}),
+		}),
+	})
+end
+
+-- The project picker: listing, launching and connecting through the sync helper.
+HubMixin.install(App, AppStatus)
+
+@@@ END
+
+@@@ FILE plugin/src/Assets.lua
+@@@ FIND
+local strict = require(script.Parent.strict)
+
+@@@ REPLACE
+local strict = require(script.Parent.strict)
+local Brand = require(script.Parent.Brand)
+
+@@@ END
+
+@@@ FIND
+	Images = {
+		Logo = "rbxassetid://5990772764",
+		PluginButton = "rbxassetid://3405341609",
+		PluginButtonConnected = "rbxassetid://9529783993",
+		PluginButtonWarning = "rbxassetid://9529784530",
+		Icons = {
+@@@ REPLACE
+	Images = {
+		Logo = Brand.icons.mark,
+		PluginButton = Brand.icons.mark,
+		PluginButtonConnected = Brand.icons.connected,
+		PluginButtonWarning = Brand.icons.warning,
+		Icons = {
+@@@ END
+
+@@@ FILE plugin/src/Settings.lua
+@@@ FIND
+
+local defaultSettings = {
+@@@ REPLACE
+
+local Brand = require(script.Parent.Brand)
+
+-- Own storage keys, so this plugin and the stock Rojo plugin never share settings.
+local PREFIX = Brand.key .. "_"
+
+local defaultSettings = {
+@@@ END
+
+@@@ FIND
+	syncReminderPolling = true,
+	checkForUpdates = true,
+	checkForPrereleases = false,
+@@@ REPLACE
+	syncReminderPolling = true,
+	checkForUpdates = false,
+	checkForPrereleases = false,
+@@@ END
+
+@@@ FIND
+	for name, defaultValue in pairs(Settings._values) do
+		local savedValue = plugin:GetSetting("Rojo_" .. name)
+
+@@@ REPLACE
+	for name, defaultValue in pairs(Settings._values) do
+		local savedValue = plugin:GetSetting(PREFIX .. name)
+
+@@@ END
+
+@@@ FIND
+			-- plugin:SetSetting hits disc instead of memory, so it can be slow. Spawn so we don't hang.
+			task.spawn(plugin.SetSetting, plugin, "Rojo_" .. name, defaultValue)
+			Settings._values[name] = defaultValue
+@@@ REPLACE
+			-- plugin:SetSetting hits disc instead of memory, so it can be slow. Spawn so we don't hang.
+			task.spawn(plugin.SetSetting, plugin, PREFIX .. name, defaultValue)
+			Settings._values[name] = defaultValue
+@@@ END
+
+@@@ FIND
+		-- plugin:SetSetting hits disc instead of memory, so it can be slow. Spawn so we don't hang.
+		task.spawn(plugin.SetSetting, plugin, "Rojo_" .. name, value)
+	end
+@@@ REPLACE
+		-- plugin:SetSetting hits disc instead of memory, so it can be slow. Spawn so we don't hang.
+		task.spawn(plugin.SetSetting, plugin, PREFIX .. name, value)
+	end
+@@@ END
+
+@@@ FILE plugin/src/init.server.lua
+@@@ FIND
+
+local Settings = require(script.Settings)
+@@@ REPLACE
+
+local Brand = require(script.Brand)
+local Settings = require(script.Settings)
+@@@ END
+
+@@@ FIND
+})
+local tree = Roact.mount(app, game:GetService("CoreGui"), "Rojo UI")
+
+@@@ REPLACE
+})
+local tree = Roact.mount(app, game:GetService("CoreGui"), Brand.name .. " UI")
+
+@@@ END

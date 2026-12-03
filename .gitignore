@@ -1,0 +1,14 @@
+# Made by tools/build.py
+build/
+dist/
+.cache/
+*.vsix
+*.rbxm
+
+__pycache__/
+node_modules/
+_to_delete/
+*.af~lock~
+
+# Source art stays out of the repository (it records the folder it was saved in)
+*.af

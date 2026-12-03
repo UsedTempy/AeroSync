@@ -1,0 +1,18 @@
+{
+	"name": "AeroSync",
+	"id": "aerosync",
+	"publisher": "bigchefs",
+	"description": "Run several Rojo sync sessions at once. Each project gets its own port and shows up in a dropdown in Roblox Studio.",
+	"version": "0.2.0",
+	"accentColor": "2F7BFF",
+	"hubPort": 34871,
+	"icons": {
+		"vscode": "branding/icon.png",
+		"studio": {
+			"mark": "rbxassetid://107138742093587",
+			"connected": "rbxassetid://94910420729464",
+			"warning": "rbxassetid://73133977779109"
+		}
+	},
+	"rojoVersion": "7.7.1"
+}
