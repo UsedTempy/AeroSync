@@ -143,7 +143,7 @@ def get_rojo_source(brand, args):
             source.parent.mkdir(parents=True, exist_ok=True)
             result = subprocess.run(
                 ["git", "clone", "--quiet", "--depth", "1", "--branch", "v" + version,
-                 "--recurse-submodules", "--shallow-submodules", "-c", "core.autocrlf=false",
+                 "--recurse-submodules", "-c", "core.autocrlf=false",
                  ROJO_REPOSITORY, str(source)]
             )
             if result.returncode != 0:

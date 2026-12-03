@@ -10,7 +10,7 @@ const sandbox = makeSandbox();
 Object.assign(process.env, testEnv(sandbox, PORT, { AEROSYNC_WINDOW_TIMEOUT_MS: '30000' }));
 
 // Make require('vscode') find the stand-in.
-process.env.NODE_PATH = path.join(__dirname, 'stubs', 'node_modules');
+process.env.NODE_PATH = path.join(__dirname, 'stubs');
 Module._initPaths();
 
 const brand = JSON.parse(fs.readFileSync(path.join(ROOT, 'brand.json'), 'utf8'));

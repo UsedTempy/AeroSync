@@ -89,6 +89,10 @@ const WINDOW = 'aaaaaaaa-1111-2222-3333-444444444444';
 	console.log('several at once');
 	r = await request(PORT, 'POST', '/api/heartbeat', { body: { window: WINDOW }, headers: token });
 	check('heartbeat with token ok', r.status === 200);
+	// Keep the window alive like VS Code does, so a slow machine can't time it out mid-test.
+	const keepAlive = setInterval(() => {
+		request(PORT, 'POST', '/api/heartbeat', { body: { window: WINDOW }, headers: token });
+	}, 500);
 	const [b1, b2, g] = await Promise.all([
 		request(PORT, 'POST', '/api/start', { body: { id: byName['Beta Game'].id, window: WINDOW }, headers: token }),
 		request(PORT, 'POST', '/api/start', { body: { id: byName['Beta Game'].id, window: WINDOW }, headers: token }),
@@ -137,6 +141,7 @@ const WINDOW = 'aaaaaaaa-1111-2222-3333-444444444444';
 	check('a second helper exits and leaves the first one alone', secondCode === 0 && stateAfter.pid === state.pid && stateAfter.token === state.token);
 
 	console.log('lifetime');
+	clearInterval(keepAlive);
 	const betaPort = b1.json.project.port;
 	const gammaPort = g.json.project.port;
 	for (let i = 0; i < 60 && !hubExited; i++) {
